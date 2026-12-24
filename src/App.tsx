@@ -97,13 +97,13 @@ function Detail({ i, onClose, onNav }: { i: number; onClose: () => void; onNav: 
   }, [i, onClose, onNav])
   return (
     <div className="sweep fixed inset-0 z-50 overflow-y-auto bg-[var(--night)] text-white" role="dialog" aria-modal="true" aria-label={p.t}>
-      <div key={i} className="mx-auto grid min-h-full max-w-[1320px] gap-10 px-6 py-24 md:grid-cols-12 md:items-center md:px-10">
+      <div key={i} className="mx-auto grid min-h-full max-w-[1320px] gap-8 px-6 pb-12 pt-24 md:gap-10 md:py-24 md:grid-cols-12 md:items-center md:px-10">
         <div className="fadeup md:col-span-5" style={{ ['--d' as string]: '.5s' }}>
-          <div className="tile aspect-square p-[14%]"><BrandLogo src={p.img} alt={p.t} /></div>
+          <div className="tile mx-auto aspect-square w-full max-w-[280px] p-[14%] md:max-w-none"><BrandLogo src={p.img} alt={p.t} /></div>
         </div>
         <div className="md:col-span-6 md:col-start-7">
           <p className="fadeup text-sm text-[var(--mint)]" style={{ ['--d' as string]: '.7s' }}>{p.n} — {p.k} · {p.y}</p>
-          <h3 className="fadeup mt-4 text-5xl font-black md:text-7xl" style={{ ['--d' as string]: '.8s' }}>{p.t}</h3>
+          <h3 className="fadeup mt-4 text-4xl font-black md:text-7xl" style={{ ['--d' as string]: '.8s' }}>{p.t}</h3>
           <p className="fadeup mt-3 text-xl font-light text-[var(--line-soft)]" style={{ ['--d' as string]: '.9s' }}>{p.c}</p>
           <div className="fadeup my-8 h-2 w-24 bg-[var(--line-1)]" style={{ ['--d' as string]: '1s' }} />
           <p className="fadeup max-w-xl text-lg font-light leading-[2.1] text-[var(--line-soft)]" style={{ ['--d' as string]: '1.05s' }}>{p.d}</p>
@@ -239,13 +239,13 @@ export default function App() {
       </div>
 
       {/* Intro */}
-      <section id="about" className="relative bg-[#fafbfa] pb-28 pt-44 md:py-40">
-        <div className="mx-auto grid max-w-[1320px] gap-16 px-6 md:grid-cols-12 md:px-10">
+      <section id="about" className="relative bg-[#fafbfa] pb-20 pt-40 md:py-40">
+        <div className="mx-auto grid max-w-[1320px] gap-4 px-6 md:gap-16 md:grid-cols-12 md:px-10">
           <div className="md:col-span-4">
             <p className="reveal mb-4 text-sm font-medium text-[var(--brand)]">۰۱ — هستی برندورا</p>
           </div>
           <div className="md:col-span-8">
-            <h2 className="reveal text-3xl font-bold leading-[1.7] md:text-5xl md:leading-[1.6]">
+            <h2 className="reveal text-2xl font-bold leading-[1.8] sm:text-3xl md:text-5xl md:leading-[1.6]">
               ما برای خلق هویت‌هایی ساخته شده‌ایم که <span className="text-[var(--brand)]">اصیل، هوشمند و اثرگذار</span> باشند.
             </h2>
             <p className="reveal mt-10 max-w-2xl text-lg font-light leading-[2.2] text-[#2b2f2d]" style={{ ['--d' as string]: '.15s' }}>
@@ -256,40 +256,40 @@ export default function App() {
         </div>
 
         {/* Journey */}
-        <div className="mx-auto mt-24 max-w-[1320px] px-6 md:px-10">
-          <div data-prog className="relative grid border-[var(--line-soft)] max-md:border-e-[8px] md:border-t-[8px] md:grid-cols-4">
-            <span className="jline" />
+        <div className="mx-auto mt-16 max-w-[1320px] px-6 md:mt-24 md:px-10">
+          <ol data-prog className="journey">
+            <span className="jline" aria-hidden />
             {steps.map((s, i) => (
-              <div key={s.t} className="reveal relative border-b border-[var(--line-soft)] py-10 md:border-b-0 md:py-12 md:pe-8" style={{ ['--d' as string]: `${i * 0.12}s` }}>
-                <span className="stn absolute h-[18px] w-[18px] max-md:-right-[11px] max-md:top-10 md:-top-[10px] md:right-0" style={{ transitionDelay: `${i * 0.1 + 0.2}s` }} />
-                <p className="mt-2 text-sm text-[var(--muted)]">۰{['۱', '۲', '۳', '۴'][i]}</p>
-                <h3 className="mt-3 text-2xl font-bold">{s.t}</h3>
-                <p className="mt-3 max-w-[260px] font-light leading-8 text-[var(--text-soft)]">{s.d}</p>
-              </div>
+              <li key={s.t} className="jstep reveal" style={{ ['--d' as string]: `${i * 0.12}s` }}>
+                <span className="stn" style={{ transitionDelay: `${i * 0.1 + 0.2}s` }} />
+                <p className="text-sm text-[var(--muted)]">۰{['۱', '۲', '۳', '۴'][i]}</p>
+                <h3 className="mt-1 text-2xl font-bold md:mt-3">{s.t}</h3>
+                <p className="mt-2 font-light leading-8 text-[var(--text-soft)] md:mt-3 md:max-w-[260px]">{s.d}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
       {/* Work */}
-      <section id="work" className="bg-[#e9eeeb] py-28 md:py-40">
+      <section id="work" className="bg-[#e9eeeb] py-20 md:py-40">
         <div className="mx-auto max-w-[1320px] px-6 md:px-10">
-          <div className="mb-16 flex items-end justify-between gap-6 border-b border-[var(--brand)]/30 pb-8">
+          <div className="mb-10 flex items-end md:mb-16 justify-between gap-6 border-b border-[var(--brand)]/30 pb-8">
             <div>
               <p className="reveal mb-4 text-sm font-medium text-[var(--brand)]">۰۲ — پروژه‌های منتخب</p>
-              <h2 className="reveal text-4xl font-black md:text-6xl">کارهایی که مسیر را نشان می‌دهند</h2>
+              <h2 className="reveal text-3xl font-black leading-[1.6] md:text-6xl md:leading-tight">کارهایی که مسیر را نشان می‌دهند</h2>
             </div>
             <span className="hidden text-sm text-[var(--muted)] md:block">۰۴ پروژه</span>
           </div>
-          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:gap-x-6 md:gap-y-10 lg:grid-cols-4">
             {projects.map((p, i) => (
               <article key={p.n} style={{ ['--d' as string]: `${i * 0.08}s` }} className="reveal">
                 <button type="button" onClick={() => setOpen(i)} className="card group block w-full cursor-pointer text-start" aria-label={`${p.t} — مشاهده پروژه`}>
                   <span className="tile block aspect-square p-[14%]"><BrandLogo src={p.img} alt={p.t} /></span>
                   <span className="rule" />
-                  <span className="mt-4 block text-2xl font-bold">{p.t}</span>
-                  <span className="mt-1 block font-light leading-8 text-[var(--text-soft)]">{p.c}</span>
-                  <span className="mt-2 block text-sm text-[var(--line-5)]">{p.k}، {p.y}</span>
+                  <span className="mt-3 block text-lg font-bold md:mt-4 md:text-2xl">{p.t}</span>
+                  <span className="mt-1 block text-sm font-light leading-7 md:text-base md:leading-8 text-[var(--text-soft)]">{p.c}</span>
+                  <span className="mt-1 block text-xs text-[var(--line-5)] md:mt-2 md:text-sm">{p.k}، {p.y}</span>
                 </button>
               </article>
             ))}
@@ -337,7 +337,7 @@ export default function App() {
           </div>
           <div className="md:col-span-4 md:border-s md:border-white/20 md:ps-10">
             <p className="mb-6 text-sm text-[var(--line-3)]">تماس</p>
-            <ul className="space-y-5 text-lg">
+            <ul className="space-y-2 text-lg [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
               <li><a href="tel:09130706495" dir="ltr" className="hover:text-[var(--mint)]">0913 070 6495</a></li>
               <li><a href="https://brandora-agency.ir" dir="ltr" className="hover:text-[var(--mint)]">brandora-agency.ir</a></li>
               <li><a href="mailto:brandoraco@gmail.com" dir="ltr" className="hover:text-[var(--mint)]">brandoraco@gmail.com</a></li>
@@ -345,7 +345,7 @@ export default function App() {
           </div>
           <div className="md:col-span-3">
             <p className="mb-6 text-sm text-[var(--line-3)]">پیمایش</p>
-            <ul className="space-y-3 font-light text-[var(--line-soft)]">
+            <ul className="font-light text-[var(--line-soft)] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
               <li><a href="#about" className="hover:text-white">درباره ما</a></li>
               <li><a href="#work" className="hover:text-white">پروژه‌ها</a></li>
               <li><a href="#clients" className="hover:text-white">مشتریان</a></li>
